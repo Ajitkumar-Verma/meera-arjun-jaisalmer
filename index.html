@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Meera &amp; Arjun | Jaisalmer</title>
+<meta name="description" content="A wedding invitation">
+<meta name="theme-color" content="#2a1a58">
+<link rel="icon" href="assets/brooch.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Outfit:wght@400;500&family=Tiro+Devanagari+Hindi&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="om" viewBox="0 0 48 44"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 12C10 5 2 9 4 17c1 6 7 9 12 6M31 12c7-7 15-3 13 5-1 6-7 9-12 6M17 12c4-3 10-3 14 0M17 12c-2 6-1 11 3 13M31 12c2 6 1 10-2 13M21 18c0 8-1 13 3 17 4 3 9 0 7-4-1-2-4-1-3 1M28 17c0 5-1 8-1 11M18 10l2-5 4-4 4 4 2 5M20 5h8M20 17h2M26 17h2M24 9v4M14 36c3 4 8 6 13 5"/></g></symbol></svg>
+<main id="app">
+  <canvas id="petals" aria-hidden="true"></canvas>
+
+  <!-- opening: laced satin, then a veil that lifts -->
+  <div id="opening">
+    <canvas id="cloth" aria-hidden="true"></canvas>
+    <svg id="laces" aria-hidden="true"></svg>
+    <div id="cover-text">
+      <svg class="om"><use href="#om"/></svg>
+      <p class="hindi lined" lang="hi">शुभ विवाह</p>
+      <p class="names"><span data-t="bride.first"></span> <i>&amp;</i> <em data-t="groom.first"></em></p>
+      <p class="when"><span data-t="dateLine"></span> &nbsp;•&nbsp; <span data-t="city"></span></p>
+      <p class="hint">Pull the jhumka<span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></p>
+    </div>
+    <button id="pull" aria-label="Pull the jhumka to open the invitation"><img class="bow" src="assets/bow.svg" alt="" draggable="false"><img class="jhumka" src="assets/jhumka.svg" alt="" draggable="false"></button>
+    <p id="mantra" class="hindi lined" lang="hi">॥ श्री गणेशाय नमः ॥</p>
+    <button id="skip">Skip opening</button>
+  </div>
+
+  <section id="hero">
+    <img class="scene" src="assets/scene.svg" alt="Jaisalmer fort glowing at sunset">
+    <div class="stars" aria-hidden="true"></div><i class="comet" aria-hidden="true"></i>
+    <img class="couple" src="assets/couple.svg" alt="The couple holding hands, seen from behind">
+    <div class="title">
+      <svg class="om"><use href="#om"/></svg>
+      <p class="hindi lined" lang="hi">॥ श्री गणेशाय नमः ॥</p>
+      <h1 class="names"><span data-t="bride.first"></span> <i>&amp;</i> <em data-t="groom.first"></em></h1>
+      <p class="when"><span data-t="dateLine"></span> &nbsp;•&nbsp; <span data-t="city"></span></p>
+    </div>
+    <a class="cue" href="#invitation">Our invitation<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
+  </section>
+
+  <section id="invitation">
+    <img class="corner l" src="assets/corner.svg" alt=""><img class="corner r" src="assets/corner.svg" alt="">
+    <h2>Our invitation</h2>
+    <div class="gates" id="gates">
+      <div class="paper"><div>
+        <img class="gan" src="assets/ganesha.svg" alt="Ganesha">
+        <p class="hindi lined" lang="hi">॥ श्री गणेशाय नमः ॥</p>
+        <p data-t="message"></p>
+        <p class="full"><span data-t="bride.first"></span> <span data-t="bride.last"></span></p>
+        <p>Daughter of <span data-t="bride.parents"></span></p>
+        <p class="with"><i>with</i></p>
+        <p class="full"><span data-t="groom.first"></span> <span data-t="groom.last"></span></p>
+        <p>Son of <span data-t="groom.parents"></span></p>
+        <p class="last"><span id="long-date"></span><br><span data-t="venue.name"></span>, <span data-t="city"></span></p>
+      </div><img class="pin a" src="assets/brooch.svg" alt=""><img class="pin b" src="assets/brooch.svg" alt=""></div>
+      <div class="gate l"><img src="assets/gate.svg" alt=""></div><div class="gate r"><img src="assets/gate.svg" alt=""></div>
+      <img class="bow" src="assets/bow.svg" alt="">
+    </div>
+    <img class="floral" src="assets/floral.svg" alt="">
+  </section>
+
+  <section id="date">
+    <img class="corner l" src="assets/corner.svg" alt=""><img class="corner r" src="assets/corner.svg" alt="">
+    <p class="eyebrow" data-t="dayLine"></p>
+    <h2>Save the date</h2>
+    <div class="hoop" id="hoop">
+      <img class="frame" src="assets/hoop.svg" alt="">
+      <img class="spr a" src="assets/spray.svg" alt=""><img class="spr b" src="assets/spray.svg" alt="">
+      <div class="stitch"><p class="month" id="month"></p><div class="grid" id="grid"></div></div>
+      <svg id="heart" viewBox="0 0 40 36" aria-hidden="true"><path pathLength="1" d="M20 33C8 24 2 18 2 11 2 5 7 2 11 2c4 0 7 2 9 6 2-4 5-6 9-6 4 0 9 3 9 9 0 7-6 13-18 22Z"/></svg>
+    </div>
+    <div class="fade" id="count-wrap"><p class="day" id="day"></p><div id="count" role="timer"></div><button class="link" id="save-wedding">Add to calendar</button></div>
+    <img class="floral" src="assets/floral.svg" alt="">
+  </section>
+
+  <section id="celebrations">
+    <div class="stars" aria-hidden="true"></div>
+    <p class="eyebrow" id="ev-range"></p>
+    <h2>The celebrations</h2>
+    <div id="events"></div>
+  </section>
+
+  <section id="venue">
+    <div class="stars" aria-hidden="true"></div>
+    <p class="eyebrow">The venue</p>
+    <h2>Meet us in <span data-t="city"></span></h2>
+    <div class="painting" id="painting"><img src="assets/venue.svg" alt="Painting of the fort above the lake"></div>
+    <div class="fade"><h3 data-t="venue.name"></h3><p class="it" data-t="venue.address"></p><p data-t="venue.note"></p><a class="link" id="map" target="_blank" rel="noopener">Get directions</a></div>
+  </section>
+
+  <section id="reply">
+    <p class="eyebrow" data-t="replyBy"></p>
+    <h2>Your reply</h2>
+    <form id="reply-form" class="letter">
+      
+      <label>Your name<input name="name" required maxlength="80" autocomplete="name"></label>
+      <fieldset><legend>Will you join us?</legend><label class="radio"><input type="radio" name="join" value="yes" checked> Yes, gladly</label><label class="radio"><input type="radio" name="join" value="no"> No, with love</label></fieldset>
+      <div class="row coming"><label for="guests">Guests <i>(including you)</i></label><span class="stepper"><button type="button" data-step="-1" aria-label="Fewer guests"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button><input id="guests" name="guests" value="1" readonly><button type="button" data-step="1" aria-label="More guests"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button></span></div>
+      <fieldset class="coming"><legend>Which celebrations?</legend><div id="event-checks"></div></fieldset>
+      <label>A wish for us <i>(optional)</i><textarea name="wish" rows="2" maxlength="400"></textarea></label>
+      <button class="send">Preview reply</button>
+    </form>
+  </section>
+
+  <footer id="end">
+    <img class="br" src="assets/brooch.svg" alt="">
+    <p class="it">Come, bless us and dance with us.</p>
+    <p class="names"><span data-t="bride.first"></span> <i>&amp;</i> <em data-t="groom.first"></em></p>
+    <button class="link" id="restart">Back to the beginning</button>
+    <img class="floral" src="assets/floral.svg" alt="">
+  </footer>
+
+  <nav id="thread" aria-label="Sections"></nav>
+  <div id="dock">
+    <button class="round" data-music><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12M9 18a2.5 2.5 0 1 1-2.5-2.5A2.5 2.5 0 0 1 9 18ZM19 16a2.5 2.5 0 1 1-2.5-2.5A2.5 2.5 0 0 1 19 16ZM9 9l10-2"/></svg></button>
+    <button class="round" id="menu-open" aria-label="Open menu"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14M5 12h14M5 16h14"/></svg></button>
+  </div>
+</main>
+
+<dialog id="menu"><nav><a href="#invitation">Our invitation</a><a href="#date">Save the date</a><a href="#celebrations">The celebrations</a><a href="#venue">Venue</a><a href="#reply">Your reply</a><button id="replay">Replay the opening</button></nav></dialog>
+<dialog id="reply-preview"><div id="reply-text"></div><p id="reply-note">Preview only. Your reply will not be sent.</p><a id="reply-send" class="send" target="_blank" rel="noopener">Send on WhatsApp</a><button class="link" id="reply-close">Close</button></dialog>
+<script src="config.js"></script><script src="core.js"></script><script src="script.js"></script>
+</body>
+</html>
